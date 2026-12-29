@@ -45,4 +45,3 @@ Tidak perlu instalasi npm. Berkas yang dibutuhkan: `index.html`, `style.css`, da
 ## Anggota
 
 - Isi nama lengkap dan NIM anggota kelompok sebelum pengumpulan.
-
