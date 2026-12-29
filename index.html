@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a2b">
+  <meta name="description" content="Dashboard interaktif untuk menjelajahi gempa bumi dunia dari feed resmi USGS selama 30 hari terakhir.">
+  <title>SeismoScope — Gempa Dunia 30 Hari</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="SeismoScope beranda"><span class="brand-mark">S</span><span>seismo<span class="brand-light">scope</span></span></a>
+      <div class="live-pill"><span class="pulse"></span><span id="feedStatus">Menyambungkan ke USGS</span></div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> PANTAUAN AKTIVITAS SEISMIK</div>
+          <h1>Memahami denyut<br>bumi, <em>bersama data.</em></h1>
+          <p>Jelajahi gempa bumi yang tercatat di seluruh dunia dalam 30 hari terakhir. Setiap titik adalah peristiwa nyata dari katalog USGS.</p>
+          <div class="hero-meta"><span class="meta-icon">◷</span> Periode berjalan · UTC <span id="updatedAt">memuat data…</span></div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="globe-grid"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="globe-core"><span class="core-dot"></span><span class="core-ring"></span></div>
+          <span class="geo-label label-a">38.2° N</span><span class="geo-label label-b">142.1° E</span>
+          <span class="signal signal-a"></span><span class="signal signal-b"></span><span class="signal signal-c"></span>
+        </div>
+      </section>
+
+      <section class="section-heading"><div><div class="eyebrow small">RINGKASAN 30 HARI</div><h2>Gambaran aktivitas</h2></div>
+        <label class="filter-wrap">Tampilkan kejadian <select id="magnitudeFilter" aria-label="Filter magnitudo minimum"><option value="0">Semua magnitudo</option><option value="2.5">M 2.5 ke atas</option><option value="4">M 4.0 ke atas</option><option value="5">M 5.0 ke atas</option></select></label>
+      </section>
+
+      <section class="kpi-grid" aria-label="Ringkasan statistik">
+        <article class="kpi-card"><div class="kpi-label">TOTAL GEMPA TERCATAT <span class="kpi-dot aqua"></span></div><div class="kpi-value" id="totalEvents">—</div><div class="kpi-note">dalam feed 30 hari USGS</div></article>
+        <article class="kpi-card"><div class="kpi-label">MAGNITUDO TERBESAR <span class="kpi-dot coral"></span></div><div class="kpi-value" id="maxMagnitude">—</div><div class="kpi-note" id="largestPlace">menunggu data</div></article>
+        <article class="kpi-card"><div class="kpi-label">RATA-RATA MAGNITUDO <span class="kpi-dot gold"></span></div><div class="kpi-value" id="avgMagnitude">—</div><div class="kpi-note">dari kejadian dengan nilai magnitudo</div></article>
+        <article class="kpi-card"><div class="kpi-label">MAGNITUDO ≥ 4.0 <span class="kpi-dot violet"></span></div><div class="kpi-value" id="strongEvents">—</div><div class="kpi-note">kejadian dalam periode ini</div></article>
+      </section>
+
+      <section class="charts-grid">
+        <article class="chart-card chart-wide"><div class="card-heading"><div><div class="chart-kicker">01 / FREKUENSI HARIAN</div><h3>Aktivitas dari hari ke hari</h3></div><span class="chart-unit">JUMLAH KEJADIAN</span></div><div class="chart-area line-area"><canvas id="dailyChart" aria-label="Grafik jumlah gempa per hari" role="img"></canvas></div><p class="chart-caption">Jumlah kejadian gempa bumi yang tercatat pada setiap tanggal UTC.</p></article>
+        <article class="chart-card"><div class="card-heading"><div><div class="chart-kicker">02 / SEBARAN KEKUATAN</div><h3>Kelompok magnitudo</h3></div><span class="chart-unit">SKALA M</span></div><div class="chart-area doughnut-area"><canvas id="magnitudeChart" aria-label="Grafik distribusi kelompok magnitudo" role="img"></canvas><div class="doughnut-center"><strong id="donutTotal">—</strong><span>kejadian</span></div></div><div class="legend-list" id="magnitudeLegend"></div></article>
+        <article class="chart-card"><div class="card-heading"><div><div class="chart-kicker">03 / LIMA TERBESAR</div><h3>Gempa paling kuat</h3></div><span class="chart-unit">MAGNITUDO</span></div><div class="chart-area bar-area"><canvas id="largestChart" aria-label="Grafik lima gempa terbesar" role="img"></canvas></div><p class="chart-caption">Pilih batang untuk membuka detail kejadian di situs USGS.</p></article>
+      </section>
+
+      <section class="insight-strip"><div class="insight-symbol">↗</div><div><div class="chart-kicker">CARA MEMBACA</div><p id="insightText">Memuat ringkasan data untuk membantu membaca pola aktivitas seismik.</p></div></section>
+
+      <section class="source-row"><div><div class="eyebrow small">SUMBER & METODOLOGI</div><p>Data berasal dari feed GeoJSON <strong>USGS Earthquake Hazards Program</strong>. Feed diperbarui berkala; metrik dan grafik mengikuti filter magnitudo yang dipilih. Waktu kejadian ditampilkan dalam UTC.</p></div><a class="source-link" href="https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_month.geojson" target="_blank" rel="noopener noreferrer">Buka dataset USGS <span>↗</span></a></section>
+      <div id="errorBox" class="error-box" role="alert" hidden>Data USGS belum dapat dimuat. Periksa koneksi internet, lalu muat ulang halaman.</div>
+    </main>
+    <footer><span>SEISMOSCOPE <span class="footer-sep">/</span> DASHBOARD VISUALISASI DATA</span><span>DATA: USGS · WAKTU: UTC</span></footer>
+  </div>
+</body>
+</html>
