@@ -46,12 +46,3 @@ Tidak perlu instalasi npm. Berkas yang dibutuhkan: `index.html`, `style.css`, da
 
 - Isi nama lengkap dan NIM anggota kelompok sebelum pengumpulan.
 
-## Deklarasi Penggunaan AI
-
-Saya, **[Nama Lengkap] / [NIM]**, menyatakan bahwa saya menggunakan alat AI generatif dalam pengerjaan tugas ini. Seluruh interpretasi, insight, dan kesimpulan yang disampaikan merupakan hasil pemahaman saya sendiri.
-
-| No | Nama Tools AI | Bagian yang Dibantu | Bentuk Bantuan / Tujuan Prompt | Tingkat Ketergantungan |
-|---|---|---|---|---|
-| 1 | ChatGPT (OpenAI) | Kerangka dashboard, JavaScript Chart.js, dan draf dokumentasi | Membuat visualisasi interaktif dari feed publik USGS dan merangkum requirement proyek | Sedang |
-
-Lampirkan screenshot percakapan AI yang menunjukkan platform, prompt, dan respons pada berkas terpisah bernama `Screenshot_AI_[NIM]` atau pada lokasi yang ditentukan dosen. Verifikasi kode, interpretasi, dan insight sebelum pengumpulan.
